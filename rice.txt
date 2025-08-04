@@ -1,0 +1,3 @@
+WM: Hyprland
+GTK/Icons: Adwaita:dark, WhiteSur
+Term: kitty
