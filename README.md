@@ -9,25 +9,10 @@ Setup atual: Ubuntu 24.04, GNOME (Wayland), zsh e kitty. O setup antigo com Hypr
 | `gnome/*.dconf` | Atalhos, aparência, dock e tiling |
 | `gnome/extensoes.txt` | Extensões ativas |
 
-## Dependências
-oh-my-zsh, tema [typewritten](https://github.com/reobin/typewritten) em `~/.zsh/typewritten`, nvm e JetBrains Mono Nerd Font.
-
-## Restaurar
-Faça backup do que já existe antes de copiar.
+## Instalar
 
 ```sh
-cp .zshrc .bashrc .profile ~/
-cp .gitconfig ~/   # ajuste nome e e-mail
-mkdir -p ~/.config/kitty && cp .config/kitty/* ~/.config/kitty/
-
-for f in gnome/*.dconf; do
-  p=$(basename "$f" .dconf)
-  case "$p" in
-    desktop-*) p="desktop/${p#desktop-}" ;;
-    shell-extensions-*) p="shell/extensions/${p#shell-extensions-}" ;;
-    shell-keybindings) p="shell/keybindings" ;;
-    settings-daemon-plugins-media-keys) p="settings-daemon/plugins/media-keys" ;;
-  esac
-  dconf load "/org/gnome/$p/" < "$f"
-done
+./install.sh
 ```
+
+Instala zsh, kitty, oh-my-zsh, typewritten, nvm e JetBrains Mono Nerd Font, aplica os arquivos e os ajustes do GNOME e define o zsh como shell. O que já existia fica em cópias `.bak-<data>`. Pede a senha do `sudo`. O `.gitconfig` traz o nome e o e-mail do dono do repositório.
