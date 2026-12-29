@@ -46,6 +46,15 @@ if command -v dconf >/dev/null; then
   done
 fi
 
+wall="$HOME/.local/share/backgrounds/wallpaper.jpg"
+mkdir -p "${wall%/*}"
+cp "$repo/wallpapers/wallpaper.jpg" "$wall"
+if command -v gsettings >/dev/null; then
+  gsettings set org.gnome.desktop.background picture-uri "file://$wall"
+  gsettings set org.gnome.desktop.background picture-uri-dark "file://$wall"
+  gsettings set org.gnome.desktop.background picture-options zoom
+fi
+
 zsh_path=$(command -v zsh)
 [ "${SHELL:-}" = "$zsh_path" ] || chsh -s "$zsh_path"
 echo "Pronto. Saia e entre de novo na sessão. Ajuste nome e e-mail em ~/.gitconfig se não forem os seus."
