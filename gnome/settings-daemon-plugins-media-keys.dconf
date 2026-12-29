@@ -1,0 +1,12 @@
+[/]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']
+decrease-text-size=['<Super>minus']
+home=['<Super>f']
+increase-text-size=['<Super>equal']
+terminal=['<Super>t']
+www=['<Super>z']
+
+[custom-keybindings/custom0]
+binding='<Super>c'
+command='code .'
+name='Code'

@@ -5,11 +5,23 @@ export ZSH="$HOME/.oh-my-zsh"
 export GTK_THEME=Adwaita:dark
 export GTK_ICON_THEME=WhiteSur-dark
 
+export EDITOR=vim
+export VISUAL=vim
+
+export PATH="$HOME/.local/bin:$PATH"
+
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="typewritten"
+ZSH_THEME=""
+
+
+TYPEWRITTEN_PROMPT_LAYOUT="singleline"
+export TYPEWRITTEN_COLOR_MAPPINGS="primary:default;secondary:green;notice:red"
+export TYPEWRITTEN_LEFT_PROMPT_PREFIX_FUNCTION=(date +%H:%M:%S)
+export TYPEWRITTEN_DISPLAY_USER=false
+export TYPEWRITTEN_DISPLAY_HOST=false
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -73,6 +85,10 @@ ZSH_THEME="typewritten"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git)
 
+fpath+=$HOME/.zsh/typewritten
+autoload -U promptinit; promptinit
+prompt typewritten
+
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -104,6 +120,12 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-TYPEWRITTEN_PROMPT_LAYOUT="singleline"
-export TYPEWRITTEN_COLOR_MAPPINGS="primary:default;secondary:green;notice:red"
-export TYPEWRITTEN_LEFT_PROMPT_PREFIX_FUNCTION=(date +%H:%M:%S)
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/matsouto/google-cloud-sdk/path.zsh.inc' ]; then . '/home/matsouto/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/matsouto/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/matsouto/google-cloud-sdk/completion.zsh.inc'; fi

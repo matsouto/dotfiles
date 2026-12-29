@@ -1,0 +1,9 @@
+[/]
+color-scheme='prefer-dark'
+cursor-size=24
+enable-animations=true
+enable-hot-corners=false
+gtk-theme='Yaru-sage-dark'
+icon-theme='Yaru-sage'
+text-scaling-factor=1.25
+toolkit-accessibility=true

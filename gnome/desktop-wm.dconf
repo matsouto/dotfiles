@@ -1,0 +1,8 @@
+[keybindings]
+close=['<Super>w']
+minimize=['<Super>q']
+move-to-workspace-left=['<Shift><Super>a']
+move-to-workspace-right=['<Shift><Super>s']
+switch-to-workspace-left=['<Super>a']
+switch-to-workspace-right=['<Super>s']
+toggle-fullscreen=['<Super>e']
